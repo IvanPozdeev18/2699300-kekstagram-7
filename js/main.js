@@ -1,3 +1,4 @@
 import { generatePictures } from './data.js';
+import { renderPictures } from './render.js';
 
-generatePictures();
+renderPictures(generatePictures());
