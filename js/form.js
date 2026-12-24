@@ -125,11 +125,8 @@ const initUploadForm = () => {
   });
 
   uploadFormElement.addEventListener('submit', (evt) => {
-    evt.preventDefault();
-    const isValid = pristine.validate();
-    if (isValid) {
-      // На следующем этапе (сеть) здесь будет отправка данных на сервер
-      closeUploadForm();
+    if (!pristine.validate()) {
+      evt.preventDefault();
     }
   });
 };
