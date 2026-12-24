@@ -1,3 +1,6 @@
+import { initScale, resetScale } from './scale.js';
+import { initEffects, resetEffects } from './effects.js';
+
 const MAX_HASHTAGS = 5;
 const MAX_HASHTAG_LENGTH = 20;
 const MAX_COMMENT_LENGTH = 140;
@@ -76,6 +79,8 @@ const resetFormState = () => {
   uploadFormElement.reset();
   uploadFileInput.value = '';
   pristine.reset();
+  resetScale();
+  resetEffects();
 };
 
 const onDocumentKeyDown = (evt) => {
@@ -118,6 +123,9 @@ const openUploadForm = () => {
 };
 
 const initUploadForm = () => {
+  initScale();
+  initEffects();
+
   uploadFileInput.addEventListener('change', () => {
     if (uploadFileInput.files.length > 0) {
       openUploadForm();
