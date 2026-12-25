@@ -22,10 +22,10 @@ const onSliderUpdate = () => {
   }
 
   const { filter, unit } = EFFECTS[currentEffect];
-  const value = Number(sliderElement.noUiSlider.get());
+  const level = sliderElement.noUiSlider.get();
 
-  effectValueInput.value = value;
-  previewImageElement.style.filter = `${filter}(${value}${unit})`;
+  effectValueInput.value = level;
+  previewImageElement.style.filter = `${filter}(${Number(level)}${unit})`;
 };
 
 const setEffect = (effect) => {
@@ -59,10 +59,6 @@ const initEffects = () => {
     start: 1,
     step: 0.1,
     connect: 'lower',
-    format: {
-      to: (value) => String(Number(value.toFixed(1))),
-      from: (value) => Number(value),
-    },
   });
 
   sliderElement.noUiSlider.on('update', onSliderUpdate);
