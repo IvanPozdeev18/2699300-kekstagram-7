@@ -16,6 +16,8 @@ const hashtagsInput = uploadFormElement.querySelector('.text__hashtags');
 const descriptionInput = uploadFormElement.querySelector('.text__description');
 const submitButton = uploadFormElement.querySelector('.img-upload__submit');
 const bodyElement = document.body;
+const previewImageElement = uploadFormElement.querySelector('.img-upload__preview img');
+const effectPreviewElements = uploadFormElement.querySelectorAll('.effects__preview');
 
 const pristine = new Pristine(uploadFormElement, {
   classTo: 'img-upload__field-wrapper',
@@ -125,6 +127,15 @@ const openUploadForm = () => {
   descriptionInput.addEventListener('keydown', onTextFieldKeyDown);
 };
 
+const showSelectedImage = (file) => {
+  const imageUrl = URL.createObjectURL(file);
+
+  previewImageElement.src = imageUrl;
+  effectPreviewElements.forEach((element) => {
+    element.style.backgroundImage = `url('${imageUrl}')`;
+  });
+};
+
 const onFormSubmit = (evt) => {
   evt.preventDefault();
 
@@ -150,7 +161,10 @@ const initUploadForm = () => {
   initEffects();
 
   uploadFileInput.addEventListener('change', () => {
-    if (uploadFileInput.files.length > 0) {
+    const file = uploadFileInput.files[0];
+
+    if (file) {
+      showSelectedImage(file);
       openUploadForm();
     }
   });
